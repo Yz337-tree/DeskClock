@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌面时钟 DeskClock · 免费开源的 Windows 桌面时钟</title>
+<meta name="description" content="桌面时钟 DeskClock：21 套主题的轻量 Windows 桌面时钟，翻页钟、机械表盘、待办与提醒一体化。完全免费开源。">
+<style>
+  :root{
+    --bg:#0d0f16; --panel:#141824; --panel2:#1a1f2e; --line:#262c3d;
+    --text:#eef0f6; --muted:#9aa1b5; --faint:#6b7285; --accent:#9aa8ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.75 "Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .notice{background:#2a2213;border-bottom:1px solid #4a3a1a;color:#ffd9a0;font-size:13.5px;text-align:center;padding:10px 16px;line-height:1.6}
+  .notice b{color:#ffc46b}
+  header{position:sticky;top:0;z-index:20;background:rgba(13,15,22,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;color:var(--text)}
+  .brand img{width:28px;height:28px;border-radius:7px}
+  .nav .links{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  .nav .links a{color:var(--muted)}
+  .nav .links a:hover{color:var(--text);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);
+    padding:10px 18px;border-radius:10px;font-size:14.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#12131c;font-weight:600}
+  .btn.primary:hover{filter:brightness(1.06);color:#12131c}
+  .btn.ghost{background:transparent}
+  .hero{padding:64px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-size:40px;line-height:1.25;margin:0 0 14px;letter-spacing:.5px}
+  .hero h1 span{color:var(--accent)}
+  .hero p.lead{color:var(--muted);font-size:16px;margin:0 0 24px;max-width:520px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--panel)}
+  .hero-shot{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  .hero-shot img{display:block;width:100%;border-radius:10px}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:24px;margin:0 0 8px;letter-spacing:.4px}
+  .sub{color:var(--muted);margin:0 0 28px;font-size:14.5px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.7}
+  .card .ico{width:34px;height:34px;border-radius:9px;background:var(--panel2);display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:var(--accent);font-size:16px}
+  .shot-frame{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:18px}
+  .shot-frame img{display:block;width:100%;border-radius:10px}
+  .shot-cap{color:var(--faint);font-size:12.5px;margin:6px 2px 0}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .gallery .shot-frame{margin:0}
+  .panels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+  .panels .shot-frame{margin:0;padding:8px}
+  .panels img{border-radius:8px}
+  .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .theme-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .theme-item img{display:block;width:100%;border-radius:8px}
+  .theme-item .tn{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
+  .theme-item .tn b{color:var(--text);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13.8px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--muted);font-weight:600}
+  td{color:var(--muted)}
+  td b{color:var(--text)}
+  .dl{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{position:relative;padding-left:36px;margin-bottom:14px;color:var(--muted)}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;
+    background:var(--panel2);border:1px solid var(--line);color:var(--accent);font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  .steps li b{color:var(--text)}
+  footer{padding:34px 0 48px;color:var(--faint);font-size:13px;border-top:1px solid var(--line)}
+  footer .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:36px}
+    .features{grid-template-columns:1fr 1fr}
+    .theme-grid{grid-template-columns:1fr 1fr}
+    .panels{grid-template-columns:1fr 1fr}
+    .dl{grid-template-columns:1fr}
+    .nav .links{display:none}
+  }
+  @media (max-width:600px){
+    .features,.theme-grid,.gallery,.panels{grid-template-columns:1fr}
+    .hero h1{font-size:30px}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice">
+  <b>本产品完全免费。</b>一切收费均非本人意愿，请在正规平台（GitHub 仓库 / 官方发布页）下载，莫被欺骗。
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="logos/deskclock.png" alt="DeskClock 图标">桌面时钟 DeskClock</div>
+    <nav class="links">
+      <a href="#features">功能</a>
+      <a href="#screens">截图</a>
+      <a href="#themes">主题</a>
+      <a href="#download">下载</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>贴在桌面上的<br><span>21 套主题时钟</span></h1>
+      <p class="lead">三联翻页钟、机械表盘、复古怀表、极简仪表与专注大屏，待办清单与定时闹钟一体化。纯本地运行，无广告、无账号、不联网上传，完全免费开源。</p>
+      <div class="cta">
+        <a class="btn primary" href="#download">免费下载</a>
+        <a class="btn ghost" href="https://github.com/Yz337-tree/DeskClock" target="_blank" rel="noopener">GitHub 源码</a>
+      </div>
+      <div class="tags">
+        <span class="tag">Windows 10 / 11</span>
+        <span class="tag">免安装便携版</span>
+        <span class="tag">21 套主题</span>
+        <span class="tag">待办 · 闹钟 · 日历</span>
+        <span class="tag">开源免费</span>
+        <span class="tag">无广告 · 无账号</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <img src="../previews/hero.png" alt="桌面时钟主题预览：墨影、翻页、经典圆盘、复古怀表">
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>它是什么</h2>
+      <p class="sub">一款为 Windows 打造的轻量桌面时钟挂件，画面全部由程序自行渲染，不依赖任何外部素材。</p>
+      <div class="features">
+        <div class="card"><div class="ico">◷</div><h3>贴着桌面的透明时钟</h3><p>逐像素透明分层窗口，贴在壁纸之上、普通窗口之下，桌面图标照常点击拖动；Win+D 显示桌面时自动兼容。</p></div>
+        <div class="card"><div class="ico">▦</div><h3>21 套主题实时切换</h3><p>墨影、翻页、经典圆盘、复古怀表、极简圆环、赛博、水墨、纸刊、终端、掌机、点阵、夜航等，切换即时生效。</p></div>
+        <div class="card"><div class="ico">✓</div><h3>待办清单</h3><p>回车即存、星标置顶、已完成折叠、删除可撤销；每条可设日期时间提醒并同步为闹钟，点日期打开月历。</p></div>
+        <div class="card"><div class="ico">⏱</div><h3>倒计时与闹钟</h3><p>倒计时、指定时间闹钟、工作日 / 每周 / 循环间隔提醒；到点弹出置顶提醒窗，支持完成 / 稍后 5 分钟 / 关闭。</p></div>
+        <div class="card"><div class="ico">◐</div><h3>专注大屏</h3><p>双击时钟空白进入深色全屏界面，翻页与圆盘两种样式同高同心切换，右下角两枚裸图标，Esc 退出。</p></div>
+        <div class="card"><div class="ico">⚙</div><h3>细节都可调</h3><p>字体、大小、三档不透明度、数字颜色、日期模板与农历、时段自动换肤、外观方案与历史回退。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>界面截图</h2>
+      <p class="sub">以下截图均为程序自身画面，不含桌面、任务栏或其他应用内容。</p>
+
+      <div class="shot-frame">
+        <img src="../previews/obsidian.png" alt="墨影主题：三联圆角卡片翻页钟与日期、待办入口">
+        <div class="shot-cap">墨影 Obsidian · 默认三联卡片主题，带日期与待办入口</div>
+      </div>
+
+      <div class="gallery">
+        <div class="shot-frame"><img src="../previews/flip.png" alt="翻页 Flip 主题"><div class="shot-cap">翻页 Flip · 经典翻页牌与翻页动效</div></div>
+        <div class="shot-frame"><img src="../previews/classic.png" alt="经典圆盘主题"><div class="shot-cap">经典圆盘 Classic · 精钢表圈机械表盘</div></div>
+        <div class="shot-frame"><img src="../previews/retro.png" alt="复古怀表主题"><div class="shot-cap">复古圆盘 Retro · 黄铜表壳象牙珐琅怀表</div></div>
+        <div class="shot-frame"><img src="../previews/ring.png" alt="极简圆环主题"><div class="shot-cap">极简圆环 Ring · 无背板细圆环</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panels">
+    <div class="wrap">
+      <h2>待办、日历与设置面板</h2>
+      <p class="sub">面板与时钟使用同一套主题配色，跟随换肤联动。</p>
+      <div class="panels">
+        <div class="shot-frame"><img src="../previews/panel_tasks.png" alt="待办清单面板"><div class="shot-cap">待办清单</div></div>
+        <div class="shot-frame"><img src="../previews/panel_calendar.png" alt="日历面板"><div class="shot-cap">月历与节日</div></div>
+        <div class="shot-frame"><img src="../previews/panel_timers.png" alt="定时与闹钟面板"><div class="shot-cap">定时与闹钟</div></div>
+        <div class="shot-frame"><img src="../previews/panel_reminder.png" alt="到点提醒窗"><div class="shot-cap">到点提醒窗</div></div>
+        <div class="shot-frame"><img src="../previews/panel_settings_style.png" alt="设置 · 风格"><div class="shot-cap">设置 · 风格</div></div>
+        <div class="shot-frame"><img src="../previews/panel_settings_content.png" alt="设置 · 内容"><div class="shot-cap">设置 · 内容</div></div>
+        <div class="shot-frame"><img src="../previews/panel_settings_behavior.png" alt="设置 · 行为"><div class="shot-cap">设置 · 行为</div></div>
+        <div class="shot-frame"><img src="../previews/panel_settings_profile.png" alt="设置 · 方案"><div class="shot-cap">设置 · 方案</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="themes">
+    <div class="wrap">
+      <h2>21 套主题一览</h2>
+      <p class="sub">全部主题内置，免费使用，无任何付费解锁项。</p>
+      <div class="shot-frame" style="margin-bottom:22px">
+        <img src="../previews/themes_overview.png" alt="21 套主题总览">
+        <div class="shot-cap">21 套主题总览</div>
+      </div>
+      <div class="theme-grid">
+        <div class="theme-item"><img src="../previews/obsidian.png" alt="墨影"><div class="tn"><b>墨影 Obsidian</b><span>默认 · 深色三联卡片</span></div></div>
+        <div class="theme-item"><img src="../previews/flip.png" alt="翻页"><div class="tn"><b>翻页 Flip</b><span>经典翻页牌</span></div></div>
+        <div class="theme-item"><img src="../previews/classic.png" alt="经典圆盘"><div class="tn"><b>经典圆盘 Classic</b><span>机械表盘</span></div></div>
+        <div class="theme-item"><img src="../previews/retro.png" alt="复古圆盘"><div class="tn"><b>复古圆盘 Retro</b><span>经典怀表</span></div></div>
+        <div class="theme-item"><img src="../previews/ring.png" alt="极简圆环"><div class="tn"><b>极简圆环 Ring</b><span>无背板细圆环</span></div></div>
+        <div class="theme-item"><img src="../previews/minimal.png" alt="留白"><div class="tn"><b>留白 Minimal</b><span>极简细体</span></div></div>
+        <div class="theme-item"><img src="../previews/glass.png" alt="凝光"><div class="tn"><b>凝光 Glass</b><span>毛玻璃卡片</span></div></div>
+        <div class="theme-item"><img src="../previews/neon.png" alt="霓虹"><div class="tn"><b>霓虹 Neon</b><span>赛博霓虹</span></div></div>
+        <div class="theme-item"><img src="../previews/editorial.png" alt="纸刊"><div class="tn"><b>纸刊 Editorial</b><span>报纸排版</span></div></div>
+        <div class="theme-item"><img src="../previews/cream.png" alt="奶油"><div class="tn"><b>奶油 Cream</b><span>奶油糖果</span></div></div>
+        <div class="theme-item"><img src="../previews/dawn.png" alt="晨曦"><div class="tn"><b>晨曦 Dawn</b><span>珊瑚渐变</span></div></div>
+        <div class="theme-item"><img src="../previews/terminal.png" alt="终端"><div class="tn"><b>终端 Terminal</b><span>磷光绿命令行</span></div></div>
+        <div class="theme-item"><img src="../previews/gold.png" alt="鎏金"><div class="tn"><b>鎏金 Aurum</b><span>黑金衬线</span></div></div>
+        <div class="theme-item"><img src="../previews/frosted.png" alt="霜玻"><div class="tn"><b>霜玻 Frosted</b><span>透亮玻璃</span></div></div>
+        <div class="theme-item"><img src="../previews/aurora.png" alt="极光"><div class="tn"><b>极光 Aurora</b><span>深空流光</span></div></div>
+        <div class="theme-item"><img src="../previews/cyber.png" alt="赛博"><div class="tn"><b>赛博 Cyber</b><span>霓虹网格</span></div></div>
+        <div class="theme-item"><img src="../previews/ink.png" alt="水墨"><div class="tn"><b>水墨 Ink</b><span>宣纸淡墨</span></div></div>
+        <div class="theme-item"><img src="../previews/monitor.png" alt="仪表"><div class="tn"><b>仪表 Monitor</b><span>极简仪表</span></div></div>
+        <div class="theme-item"><img src="../previews/dot.png" alt="点阵"><div class="tn"><b>点阵 Dot Matrix</b><span>点阵数字</span></div></div>
+        <div class="theme-item"><img src="../previews/lcd.png" alt="掌机"><div class="tn"><b>掌机 LCD</b><span>复古掌机屏</span></div></div>
+        <div class="theme-item"><img src="../previews/standby.png" alt="夜航"><div class="tn"><b>夜航 Standby</b><span>夜间地球卡片</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>免费下载与使用</h2>
+      <p class="sub">无需注册、无需付费。推荐从 GitHub 仓库或官方发布页获取，不要从第三方渠道购买。</p>
+      <div class="dl">
+        <div>
+          <ol class="steps">
+            <li><b>下载免安装便携版</b>：在 <a href="https://github.com/Yz337-tree/DeskClock/releases" target="_blank" rel="noopener">GitHub Releases</a> 下载 <code>deskclock-portable-v1.0.zip</code>（Windows x64，约 31 MB，免费、无需安装 Python），解压到固定文件夹（不要直接在压缩包里运行）。后续版本会以 <code>deskclock-portable-v*.zip</code> 的形式发布在同一页面。</li>
+            <li><b>双击运行</b>：打开 <code>桌面时钟.exe</code>，首次启动会在同目录生成 <code>data/</code> 保存设置、待办与定时，整个文件夹拷走即可迁移。</li>
+            <li><b>也可以从源码运行</b>：安装 Python 3.10+ 与 Pillow，克隆 <a href="https://github.com/Yz337-tree/DeskClock" target="_blank" rel="noopener">仓库</a> 后执行 <code>python deskclock.py</code>。</li>
+          </ol>
+          <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+            <a class="btn primary" href="https://github.com/Yz337-tree/DeskClock/releases/download/v1.0/deskclock-portable-v1.0.zip">直接下载 v1.0</a>
+            <a class="btn" href="https://github.com/Yz337-tree/DeskClock/releases" target="_blank" rel="noopener">全部版本（Releases）</a>
+            <a class="btn" href="https://github.com/Yz337-tree/DeskClock" target="_blank" rel="noopener">查看源码与说明书</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px">运行要求</h3>
+          <table>
+            <tr><th>系统</th><td><b>Windows 10 / 11</b></td></tr>
+            <tr><th>便携版</th><td>无需安装 Python，解压即用</td></tr>
+            <tr><th>源码运行</th><td>Python 3.10+、Pillow</td></tr>
+            <tr><th>数据位置</th><td>本地 <code>data/</code>，不联网上传</td></tr>
+            <tr><th>费用</th><td><b>完全免费</b></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>桌面时钟 DeskClock · 开源免费软件（GPL-3.0-or-later）· 素材署名见仓库 <code>assets/CREDITS.md</code></div>
+    <div><a href="https://github.com/Yz337-tree/DeskClock" target="_blank" rel="noopener">GitHub 仓库</a></div>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

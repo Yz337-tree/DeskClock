@@ -1,0 +1,4 @@
+Pillow>=10.0
+# 农历换算：lunardate 已内置于 vendor/，如需重装：
+# pip install lunardate
+lunardate>=0.2
